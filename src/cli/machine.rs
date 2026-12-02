@@ -5763,12 +5763,6 @@ fn parse_cache_disk(spec: Option<&str>) -> smolvm::Result<Option<smolvm::data::d
     let Some(spec) = spec else {
         return Ok(None);
     };
-    if cfg!(target_os = "windows") {
-        return Err(smolvm::Error::config(
-            "cache disk",
-            "cache disks are not supported on Windows yet",
-        ));
-    }
     let cache = smolvm::data::disk::CacheDisk::parse(spec)
         .map_err(|e| smolvm::Error::config("cache disk", e))?;
     cache
